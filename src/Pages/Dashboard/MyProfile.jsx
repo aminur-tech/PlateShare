@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import { AuthContext } from '../Providers/AuthContext';
 import { Mail, Briefcase, User, Edit3, Camera } from 'lucide-react';
+import { AuthContext } from '../../Providers/AuthContext';
 
 const MyProfile = () => {
   const { user } = useContext(AuthContext);
@@ -13,12 +13,12 @@ const MyProfile = () => {
       {/* Page Header */}
       <div className="mb-8 flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">Account Profile</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Update your personal details and public information.</p>
+          <h1 className="text-3xl font-extrabold text-base-content tracking-tight">Account Profile</h1>
+          <p className="text-base-content/50 dark:text-base-content/50 mt-1">Update your personal details and public information.</p>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none border border-gray-100 dark:border-gray-700 overflow-hidden">
+      <div className="bg-base-100 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none border border-base-300  overflow-hidden">
         {/* Banner with Profile Picture */}
         <div className="h-40 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
            <button className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full text-white transition-all">
@@ -31,10 +31,10 @@ const MyProfile = () => {
             <img
               src={profileImage}
               alt={user?.displayName}
-              className="w-32 h-32 rounded-3xl object-cover border-4 border-white dark:border-gray-800 shadow-2xl transition-transform group-hover:scale-[1.02]"
+              className="w-32 h-32 rounded-3xl object-cover border-4 border-base-content shadow-2xl transition-transform group-hover:scale-[1.02]"
             />
             {/* Avatar Edit Overlay */}
-            <button className="absolute inset-0 bg-black/40 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+            <button className="absolute inset-0 bg-base-content rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-base-content">
               <Camera size={24} />
             </button>
           </div>

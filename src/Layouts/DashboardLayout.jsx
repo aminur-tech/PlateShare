@@ -4,7 +4,7 @@ import React, {
   useRef,
   useEffect,
 } from "react";
-import { Link, NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import {
   LayoutGrid,
   PlusCircle,

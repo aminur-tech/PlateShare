@@ -1,11 +1,11 @@
 import React from 'react';
-import Navbar from '../Component/Navbar';
-import { Outlet } from 'react-router';
-import Footer from '../Component/Footer';
+import Navbar from '../Component/Header/Navbar';
+import { Outlet } from 'react-router-dom';
+import Footer from '../Component/Footer/Footer';
 
 const HomeLayout = () => {
     return (
-        <div className='w-full md:w-11/12 mx-auto p-1'>
+        <div className='w-full'>
             <Navbar></Navbar>
             <Outlet></Outlet>
             <Footer></Footer>

@@ -2,10 +2,10 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { CalendarDays, MapPin, Package, Clock, User, MessageSquare, Phone, Send } from "lucide-react";
 import { toast } from "react-toastify";
 import { motion, AnimatePresence } from "framer-motion";
-import { AuthContext } from "../Providers/AuthContext";
-import useAxiosSecure from "../hooks/useAxiosSecure";
+import { AuthContext } from "../../Providers/AuthContext";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useParams } from "react-router";
-import FoodDetailsSkeleton from "../Component/FoodDetailsSkeleton";
+import FoodDetailsSkeleton from "../Loading/FoodDetailsSkeleton";
 import { Link } from "react-router";
 
 

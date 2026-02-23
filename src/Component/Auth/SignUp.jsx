@@ -1,8 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react';
 import React, { useState, useContext } from 'react';
 
-import { Link, useLocation, useNavigate } from 'react-router';
-import { AuthContext } from '../Providers/AuthContext';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../../Providers/AuthContext';
 
 const SignUp = () => {
     const [showPassword, setShowPassword] = useState(false);

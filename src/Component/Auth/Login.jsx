@@ -1,7 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react';
 import React, { use, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { AuthContext } from '../Providers/AuthContext';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AuthContext } from '../../Providers/AuthContext';
+
 
 
 const Login = () => {

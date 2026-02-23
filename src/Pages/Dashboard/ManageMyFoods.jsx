@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { AuthContext } from "../Providers/AuthContext";
-import useAxiosSecure from "../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
+import { AuthContext } from "../../Providers/AuthContext";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const ManageMyFoods = () => {
   const { user } = useContext(AuthContext);
@@ -89,20 +89,21 @@ const ManageMyFoods = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 dark:bg-gray-900 py-10 text-gray-800 dark:text-gray-200">
+    <div className="min-h-screen bg-base-200 py-10 text-base-content">
       <div className="w-full md:max-w-6xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-6 text-orange-500">
           Manage My Foods 🍽️
         </h2>
 
         {foods.length === 0 ? (
-          <p className="text-center text-gray-500 dark:text-gray-400">
+          <p className="text-center text-base-content/50 font-medium">
             You haven't added any foods yet.
           </p>
         ) : (
-          <div className="overflow-auto shadow-lg rounded-xl bg-white dark:bg-gray-800">
-            <table className="table table-auto w-full text-gray-700 dark:text-gray-200">
-              <thead className="bg-orange-500 dark:bg-orange-600 text-white">
+          <div className="overflow-auto shadow-lg rounded-xl bg-base-100">
+            <table className="table table-auto w-full text-base-content">
+
+              <thead className="bg-orange-500 dark:bg-orange-600 text-base-100">
                 <tr>
                   <th>#</th>
                   <th>Food</th>
@@ -117,7 +118,7 @@ const ManageMyFoods = () => {
                 {foods.map((food, index) => (
                   <tr
                     key={food._id}
-                    className="hover:bg-sky-50 dark:hover:bg-gray-700 transition"
+                    className="hover:bg-base-200 transition"
                   >
                     <td className="font-semibold">
                       {index + 1}
@@ -148,7 +149,7 @@ const ManageMyFoods = () => {
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleModalOpenBtn(food)}
-                          className="btn btn-sm bg-green-500 hover:bg-green-600 text-white border-0"
+                          className="btn btn-sm bg-green-500 hover:bg-green-600 text-base-100 font-bold border-0"
                         >
                           Update
                         </button>
@@ -171,7 +172,7 @@ const ManageMyFoods = () => {
               ref={updateModalRef}
               className="modal modal-bottom sm:modal-middle"
             >
-              <div className="modal-box bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+              <div className="modal-box bg-base-100">
                 <h3 className="font-bold text-lg mb-3 text-sky-700 dark:text-sky-400">
                   Update Food Info
                 </h3>
@@ -184,38 +185,38 @@ const ManageMyFoods = () => {
                     <input
                       name="food_name"
                       defaultValue={selectedFood.food_name}
-                      className="input input-bordered w-full bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                      className="input input-bordered w-full bg-base-100"
                     />
 
                     <input
                       name="food_image"
                       defaultValue={selectedFood.food_image}
-                      className="input input-bordered w-full bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                      className="input input-bordered w-full bg-base-100"
                     />
 
                     <input
                       name="food_quantity"
                       defaultValue={selectedFood.food_quantity}
-                      className="input input-bordered w-full bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                      className="input input-bordered w-full bg-base-100"
                     />
 
                     <input
                       name="pickup_location"
                       defaultValue={selectedFood.pickup_location}
-                      className="input input-bordered w-full bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                      className="input input-bordered w-full bg-base-100"
                     />
 
                     <input
                       name="expire_date"
                       type="date"
                       defaultValue={selectedFood.expire_date}
-                      className="input input-bordered w-full bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-600"
+                      className="input input-bordered w-full bg-base-100"
                     />
 
                     <div className="modal-action">
                       <button
                         type="submit"
-                        className="btn bg-sky-600 hover:bg-sky-700 text-white"
+                        className="btn bg-sky-600 hover:bg-sky-700 text-base-100"
                       >
                         Save
                       </button>
@@ -223,7 +224,7 @@ const ManageMyFoods = () => {
                       <button
                         type="button"
                         onClick={() => updateModalRef.current.close()}
-                        className="btn bg-gray-200 dark:bg-gray-700 dark:text-gray-200"
+                        className="btn bg-base-300 hover:bg-base-400 text-base-content"
                       >
                         Cancel
                       </button>

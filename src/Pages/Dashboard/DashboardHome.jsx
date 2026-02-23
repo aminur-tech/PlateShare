@@ -11,9 +11,10 @@ import {
   Cell,
   ResponsiveContainer,
 } from "recharts";
+import { AuthContext } from "../../Providers/AuthContext";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
-import { AuthContext } from "../Providers/AuthContext";
-import useAxiosSecure from "../hooks/useAxiosSecure";
+
 
 const DashboardHome = () => {
   const { user } = useContext(AuthContext);
@@ -83,30 +84,30 @@ const DashboardHome = () => {
 
   return (
     <div className="p-6 bg-base-200 min-h-[80vh]">
-      <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
+      <h2 className="text-3xl font-bold text-base-100 mb-6">
         Dashboard Overview
       </h2>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-10">
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg text-center">
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Foods Added</p>
-          <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stats.totalFoods}</p>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg text-center">
+          <p className="text-base-content/40 font-medium">Foods Added</p>
+          <p className="text-3xl font-bold text-base-content">{stats.totalFoods}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg text-center">
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Requests Made</p>
-          <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stats.totalRequests}</p>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg text-center">
+          <p className="text-base-content/40 font-medium">Requests Made</p>
+          <p className="text-3xl font-bold text-base-content">{stats.totalRequests}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg text-center">
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Accepted</p>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg text-center">
+          <p className="text-base-content/40 font-medium">Accepted</p>
           <p className="text-3xl font-bold text-green-500">{stats.accepted}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg text-center">
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Rejected</p>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg text-center">
+          <p className="text-base-content/40 font-medium">Rejected</p>
           <p className="text-3xl font-bold text-red-500">{stats.rejected}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg text-center">
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Pending</p>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg text-center">
+          <p className="text-base-content/40 font-medium">Pending</p>
           <p className="text-3xl font-bold text-yellow-500">{stats.pending}</p>
         </div>
       </div>
@@ -114,8 +115,8 @@ const DashboardHome = () => {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {/* Pie Chart */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Request Status</h3>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg">
+          <h3 className="text-xl font-bold text-base-content mb-4">Request Status</h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -137,8 +138,8 @@ const DashboardHome = () => {
         </div>
 
         {/* Bar Chart */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Requests Overview</h3>
+        <div className="bg-base-100 p-6 rounded-2xl shadow-lg">
+          <h3 className="text-xl font-bold text-base-content mb-4">Requests Overview</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart
               data={[

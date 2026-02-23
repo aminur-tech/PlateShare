@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
-import { AuthContext } from '../Providers/AuthContext';
-import useAxiosSecure from '../hooks/useAxiosSecure';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
+import { AuthContext } from '../../Providers/AuthContext';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const MyFoodRequest = () => {
     const { user } = useContext(AuthContext);
@@ -39,18 +39,18 @@ const MyFoodRequest = () => {
     };
 
     return (
-        <div className="min-h-screen bg-base-200 dark:bg-gray-900 py-12 text-gray-800 dark:text-gray-200">
-            <div className="w-full max-w-6xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">
-                <h2 className="text-3xl font-semibold text-center text-gray-800 dark:text-gray-100 mb-6">
+        <div className="min-h-screen bg-base-200 py-12 text-base-content">
+            <div className="w-full max-w-6xl mx-auto bg-base-100 rounded-xl shadow-lg p-8 border border-base-300">
+                <h2 className="text-3xl font-semibold text-center text-base-content mb-6">
                     🥗 My Food Requests ({myRequests.length})
                 </h2>
 
                 {myRequests.length === 0 ? (
-                    <p className="text-center text-gray-500 dark:text-gray-400">No food requests yet.</p>
+                    <p className="text-center text-base-content/50 font-medium">No food requests yet.</p>
                 ) : (
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-gray-700">
-                        <table className="table w-full text-gray-700 dark:text-gray-200">
-                            <thead className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm uppercase tracking-wide">
+                    <div className="overflow-x-auto rounded-lg border border-base-300 shadow-lg">
+                        <table className="table w-full text-base-content">
+                            <thead className="bg-base-200  text-base-content text-sm uppercase tracking-wide">
                                 <tr>
                                     <th className="py-3 px-4 text-left">#</th>
                                     <th className="py-3 px-4 text-left">User</th>
@@ -66,7 +66,7 @@ const MyFoodRequest = () => {
                                 {myRequests.map((req, index) => (
                                     <tr
                                         key={req._id}
-                                        className="hover:bg-gray-50 dark:hover:bg-gray-700 transition border-b border-gray-100 dark:border-gray-700"
+                                        className="hover:bg-base-200 transition border-b border-base-300"
                                     >
                                         <td className="py-3 px-4">{index + 1}</td>
 
@@ -75,16 +75,16 @@ const MyFoodRequest = () => {
                                                 <img
                                                     src={req.userPhoto}
                                                     alt=""
-                                                    className="w-10 h-10 rounded-full object-cover border border-gray-300 dark:border-gray-600"
+                                                    className="w-10 h-10 rounded-full object-cover border border-base-300 dark:border-base-600"
                                                 />
                                             ) : (
-                                                <div className="w-10 h-10 bg-gray-200 dark:bg-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-200 font-medium">
+                                                <div className="w-10 h-10 bg-base-200 dark:bg-base-600 rounded-full flex items-center justify-center text-base-content/50 dark:text-base-content/50 font-medium">
                                                     {req.userName?.charAt(0)}
                                                 </div>
                                             )}
                                             <div>
-                                                <p className="font-medium text-gray-800 dark:text-gray-100">{req.userName}</p>
-                                                <p className="text-xs text-gray-500 dark:text-gray-400">{req.userEmail}</p>
+                                                <p className="font-medium text-base-content">{req.userName}</p>
+                                                <p className="text-xs text-base-content/50 dark:text-base-content/50">{req.userEmail}</p>
                                             </div>
                                         </td>
 
