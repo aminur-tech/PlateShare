@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { CalendarDays, MapPin, Package, Clock, User, MessageSquare, Phone, Send } from "lucide-react";
 import { toast } from "react-toastify";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { AuthContext } from "../../Providers/AuthContext";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useParams } from "react-router";
@@ -35,7 +35,7 @@ const FoodDetails = () => {
 
 
   useEffect(() => {
-    fetch(`https://plate-share-server-xi.vercel.app/foods/${id}`)
+    fetch(`http://localhost:3000/foods/${id}`)
       .then(res => res.json())
       .then(data => {
         setFood(data);
@@ -122,7 +122,7 @@ const FoodDetails = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         {/* LEFT COLUMN: IMAGE & DESCRIPTION */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="lg:col-span-7 space-y-6"
@@ -147,10 +147,10 @@ const FoodDetails = () => {
               {food_description || "No specific description provided for this item."}
             </p>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* RIGHT COLUMN: INFO & ACTIONS */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
@@ -225,13 +225,13 @@ const FoodDetails = () => {
               </button>
             )}
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
 
       {/* DONATOR MANAGEMENT SECTION */}
       <AnimatePresence>
         {user?.email === donator_email && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             className="mt-12 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden"
@@ -314,7 +314,7 @@ const FoodDetails = () => {
                 </tbody>
               </table>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

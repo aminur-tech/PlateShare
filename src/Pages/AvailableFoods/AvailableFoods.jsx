@@ -13,7 +13,7 @@ const AvailableFoods = () => {
   const itemsPerPage = 6;
 
   useEffect(() => {
-    fetch("https://plate-share-server-xi.vercel.app/foods")
+    fetch("http://localhost:3000/foods")
       .then((res) => res.json())
       .then((data) => {
         setFoods(data);
