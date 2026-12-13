@@ -28,14 +28,14 @@ export const router = createBrowserRouter([
             {
                 path: '/',
                 Component: Home,
-                // loader: () => fetch('http://localhost:3000/featured-foods'),
+                // loader: () => fetch('https://plate-share-server-cyan.vercel.app/featured-foods'),
                 // HydrateFallback: Loading,
                 errorElement: <Error></Error>
             },
             {
                 path: '/available-foods',
                 Component: AvailableFoods,
-                // loader: () => fetch('http://localhost:3000/foods'),
+                // loader: () => fetch('https://plate-share-server-cyan.vercel.app/foods'),
 
                 errorElement: <Error></Error>
             },
@@ -51,7 +51,7 @@ export const router = createBrowserRouter([
             {
                 path: '/foods/:id',
                 element: <FoodDetails></FoodDetails>,
-                // loader: ({ params }) => fetch(`http://localhost:3000/foods/${params.id}`),
+                // loader: ({ params }) => fetch(`https://plate-share-server-cyan.vercel.app/foods/${params.id}`),
                 // HydrateFallback: Loading,
                 errorElement: <Error></Error>
             }

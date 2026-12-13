@@ -5,7 +5,7 @@ import { AuthContext } from '../Providers/AuthContext';
 
 
 const Instance = axios.create({
-    baseURL: 'http://localhost:3000'
+    baseURL: 'https://plate-share-server-cyan.vercel.app'
 })
 
 const useAxiosSecure = () => {

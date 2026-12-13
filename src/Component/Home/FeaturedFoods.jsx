@@ -9,7 +9,7 @@ const FeaturedFoods = () => {
     const [loading, setLoading] = useState(true);
     const [visibleCount, setVisibleCount] = useState(4);
     useEffect(() => {
-        fetch('http://localhost:3000/foods')
+        fetch('https://plate-share-server-cyan.vercel.app/foods')
             .then(res => res.json())
             .then(data => {
                 setFoods(data);
